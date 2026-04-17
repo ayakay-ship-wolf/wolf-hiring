@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wolf | SNS運用ディレクター 採用管理</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0c0e;--s1:#13151a;--s2:#1a1d24;--s3:#22262f;
+  --b1:#2c303a;--b2:#383d49;
+  --t1:#eceef4;--t2:#9ca3b0;--t3:#5a6070;
+  --acc:#c9a84c;--acc2:#a8883a;
+  --grn:#3bb870;--red:#e05050;--ylw:#d4a030;--pur:#9b72e8;
+  --mono:'DM Mono',monospace;--sans:'Noto Sans JP',sans-serif;--r:10px;
+}
+body{background:var(--bg);color:var(--t1);font-family:var(--sans);min-height:100vh}
+
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;
+  border-bottom:1px solid var(--b1);background:var(--s1);
+  position:sticky;top:0;z-index:100;overflow-x:auto;
+}
+.nav-brand{
+  padding:0 20px;font-family:var(--mono);font-size:12px;color:var(--acc);
+  border-right:1px solid var(--b1);height:48px;
+  display:flex;align-items:center;gap:8px;letter-spacing:.06em;white-space:nowrap;flex-shrink:0;
+}
+.nav-brand span{color:var(--t3)}
+.nav-tabs{display:flex}
+.nav-tab{
+  padding:0 16px;height:48px;display:flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--t3);cursor:pointer;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+  white-space:nowrap;border-right:1px solid var(--b1);
+}
+.nav-tab:hover{color:var(--t2)}
+.nav-tab.active{color:var(--t1);border-bottom-color:var(--acc)}
+.tab-count{
+  background:var(--s3);color:var(--t3);
+  font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:20px;
+}
+.nav-tab.active .tab-count{background:rgba(201,168,76,.15);color:var(--acc)}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:36px 24px 80px}
+.wrap-lg{max-width:920px;margin:0 auto;padding:36px 24px 80px}
+
+/* ── COMMON CARDS ── */
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.page-title{font-size:20px;font-weight:700;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--t2);margin-bottom:28px;line-height:1.6}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:22px 24px;margin-bottom:16px}
+.card-title{font-size:11px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.field-label{font-size:11px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:block}
+textarea,input[type=text],input[type=number],select{
+  width:100%;background:var(--bg);border:1px solid var(--b1);
+  border-radius:8px;color:var(--t1);font-family:var(--sans);
+  font-size:13px;padding:10px 13px;outline:none;transition:border-color .2s;line-height:1.7;
+}
+textarea{resize:vertical;min-height:120px}
+textarea:focus,input:focus,select:focus{border-color:var(--acc)}
+textarea::placeholder,input::placeholder{color:var(--t3)}
+select option{background:var(--s2)}
+
+/* ── BUTTONS ── */
+.btn{
+  border:none;border-radius:8px;font-family:var(--sans);
+  font-size:13px;font-weight:700;padding:11px 18px;cursor:pointer;transition:all .2s;
+}
+.btn-primary{background:var(--acc);color:#0b0c0e;width:100%;font-size:14px;padding:13px}
+.btn-primary:hover{background:var(--acc2)}
+.btn-primary:disabled{background:var(--b1);color:var(--t3);cursor:not-allowed}
+.btn-green{background:var(--grn);color:#0b0c0e;width:100%;font-size:14px;padding:13px}
+.btn-green:hover{opacity:.85}
+.btn-ghost{background:transparent;border:1px solid var(--b2);color:var(--t2);width:100%;padding:11px}
+.btn-ghost:hover{border-color:var(--t3);color:var(--t1)}
+.btn-sm{padding:7px 14px;font-size:12px;border:1px solid var(--b1);background:var(--s2);color:var(--t2);border-radius:6px;cursor:pointer;transition:all .15s;font-family:var(--sans);font-weight:500}
+.btn-sm:hover{border-color:var(--acc);color:var(--acc)}
+.btn-advance{background:rgba(59,184,112,.1);border:1px solid rgba(59,184,112,.3);color:var(--grn);border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:700;padding:11px;cursor:pointer;transition:all .15s;width:100%}
+.btn-advance:hover{background:rgba(59,184,112,.2)}
+.btn-decline{background:rgba(224,80,80,.08);border:1px solid rgba(224,80,80,.2);color:var(--red);border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:700;padding:11px;cursor:pointer;transition:all .15s;width:100%}
+.btn-decline:hover{background:rgba(224,80,80,.15)}
+
+/* ── LOADING ── */
+.loading{display:none;text-align:center;padding:60px 24px}
+.loading.show{display:block}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.dot{width:8px;height:8px;background:var(--acc);border-radius:50%;animation:dp 1.2s ease infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes dp{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.loading-msg{font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+/* ── SCORE DISPLAY ── */
+.score-hero{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.hcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px 14px;text-align:center}
+.hcard.accent{border-color:var(--acc);background:var(--s2)}
+.hcard-lbl{font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.hcard-val{font-family:var(--mono);font-size:30px;font-weight:500;line-height:1}
+.hcard-val.g{color:var(--grn)}.hcard-val.y{color:var(--ylw)}.hcard-val.r{color:var(--red)}
+.verdict-pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.vp-pass{background:rgba(59,184,112,.12);color:var(--grn);border:1px solid rgba(59,184,112,.25)}
+.vp-review{background:rgba(212,160,48,.1);color:var(--ylw);border:1px solid rgba(212,160,48,.25)}
+.vp-fail{background:rgba(224,80,80,.08);color:var(--red);border:1px solid rgba(224,80,80,.2)}
+
+/* ── CRIT ROWS ── */
+.crit-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--b1)}
+.crit-row:last-child{border-bottom:none}
+.crit-name{flex:1;font-size:13px;color:var(--t1);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag-key{font-size:10px;background:rgba(201,168,76,.1);color:var(--acc);border:1px solid rgba(201,168,76,.2);padding:1px 6px;border-radius:4px;font-family:var(--mono)}
+.grade-badge{font-family:var(--mono);font-size:14px;font-weight:500}
+.gs{color:#a78bfa}.ga{color:var(--grn)}.gb{color:var(--t2)}.gc{color:var(--ylw)}.gd{color:var(--red)}
+.bar-bg{width:80px;height:4px;background:var(--b1);border-radius:2px;overflow:hidden;flex-shrink:0}
+.bar-fill{height:100%;border-radius:2px}
+.bf-g{background:var(--grn)}.bf-y{background:var(--ylw)}.bf-r{background:var(--red)}
+.crit-pts{font-family:var(--mono);font-size:12px;color:var(--t2);min-width:48px;text-align:right}
+.crit-sub{font-size:12px;color:var(--t3);padding:3px 0 8px;border-bottom:1px solid var(--b1);line-height:1.6}
+
+/* ── STARS ── */
+.star-row{display:flex;gap:6px;margin:8px 0}
+.star-btn{
+  width:32px;height:32px;border-radius:6px;border:1px solid var(--b1);
+  background:var(--bg);color:var(--t3);font-family:var(--mono);font-size:13px;
+  cursor:pointer;transition:all .15s;
+}
+.star-btn:hover{border-color:var(--acc);color:var(--acc)}
+.star-btn.active{background:var(--acc);border-color:var(--acc);color:#0b0c0e;font-weight:700}
+
+/* ── VERDICT BTNS ── */
+.verdict-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.vbtn{
+  padding:10px;border-radius:8px;border:1px solid var(--b1);
+  background:transparent;font-family:var(--sans);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .15s;color:var(--t2);
+}
+.vbtn:hover{border-color:var(--t3)}
+.vbtn.vp{background:rgba(59,184,112,.12);border-color:rgba(59,184,112,.3);color:var(--grn)}
+.vbtn.vh{background:rgba(212,160,48,.1);border-color:rgba(212,160,48,.3);color:var(--ylw)}
+.vbtn.vf{background:rgba(224,80,80,.08);border-color:rgba(224,80,80,.25);color:var(--red)}
+
+/* ── CANDIDATE LIST ── */
+.cand-grid{display:flex;flex-direction:column;gap:8px}
+.cand-card{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:16px 20px;cursor:pointer;transition:all .15s;
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+}
+.cand-card:hover{border-color:var(--acc);background:var(--s2)}
+.cand-card.selected{border-color:var(--acc);background:rgba(201,168,76,.06)}
+.cand-name{font-size:14px;font-weight:500}
+.cand-meta{font-size:12px;color:var(--t3);margin-top:3px;font-family:var(--mono)}
+.cand-badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.stage-badge{
+  font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:20px;
+  border:1px solid var(--b1);color:var(--t3);background:var(--s3);
+}
+.stage-badge.done{border-color:rgba(59,184,112,.3);color:var(--grn);background:rgba(59,184,112,.08)}
+.stage-badge.active{border-color:rgba(201,168,76,.3);color:var(--acc);background:rgba(201,168,76,.08)}
+.stage-badge.hired{border-color:rgba(155,114,232,.3);color:var(--pur);background:rgba(155,114,232,.08)}
+.stage-badge.rejected{border-color:rgba(224,80,80,.2);color:var(--red);background:rgba(224,80,80,.06)}
+
+/* ── TIMELINE ── */
+.tl-block{border-bottom:1px solid var(--b1);padding:14px 0;display:grid;grid-template-columns:58px 1fr;gap:16px}
+.tl-time{font-family:var(--mono);font-size:11px;color:var(--t3);padding-top:3px;text-align:right}
+.tl-label{font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phase-tag{font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:4px}
+.ph-open{background:rgba(59,184,112,.12);color:var(--grn)}
+.ph-dig{background:rgba(201,168,76,.1);color:var(--acc)}
+.ph-fit{background:rgba(155,114,232,.1);color:var(--pur)}
+.ph-sell{background:rgba(90,96,112,.2);color:var(--t2)}
+.ph-close{background:var(--s3);color:var(--t3)}
+.tl-sub{font-size:12px;color:var(--t3);margin-bottom:8px}
+.q-item{background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:12px 14px;margin-bottom:6px}
+.q-item.must{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.04)}
+.q-item.concern{border-color:rgba(224,80,80,.28);background:rgba(224,80,80,.04)}
+.q-tag{display:inline-block;font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:4px;margin-bottom:6px}
+.qt-must{background:rgba(201,168,76,.15);color:var(--acc)}
+.qt-concern{background:rgba(224,80,80,.12);color:var(--red)}
+.qt-std{background:var(--s3);color:var(--t3)}
+.q-main{font-size:13px;color:var(--t1);line-height:1.7;margin-bottom:4px}
+.q-intent{font-size:11px;color:var(--t3);border-top:1px solid var(--b1);padding-top:6px}
+
+/* ── TABS INNER ── */
+.itabs{display:flex;border-bottom:1px solid var(--b1);margin-bottom:24px;overflow-x:auto}
+.itab{padding:10px 18px;font-size:13px;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.itab:hover{color:var(--t2)}
+.itab.active{color:var(--t1);border-bottom-color:var(--acc)}
+.ipane{display:none}.ipane.active{display:block}
+
+/* ── PIPELINE TABLE ── */
+.pipe-head,.pipe-row{
+  display:grid;
+  grid-template-columns:160px 50px 80px 80px 90px 90px 1fr 80px;
+  gap:8px;padding:10px 16px;align-items:center;
+}
+.pipe-head{font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b1)}
+.pipe-row{border-bottom:1px solid var(--b1);cursor:pointer;transition:background .15s;border-radius:6px;font-size:13px}
+.pipe-row:hover{background:var(--s1)}
+.pipe-name{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pipe-score{font-family:var(--mono);font-size:13px;font-weight:500}
+
+/* ── INSIGHT ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat-box{background:var(--s2);border-radius:8px;padding:14px;text-align:center}
+.stat-val{font-family:var(--mono);font-size:22px;font-weight:500}
+.stat-lbl{font-size:11px;color:var(--t3);margin-top:4px}
+.insight-text{font-size:13px;color:var(--t2);line-height:1.9;white-space:pre-wrap}
+
+/* ── MISC ── */
+.divider{height:1px;background:var(--b1);margin:16px 0}
+.saved-msg{text-align:center;padding:11px;font-size:13px;color:var(--grn);background:rgba(59,184,112,.08);border:1px solid rgba(59,184,112,.2);border-radius:8px;margin-top:8px;display:none}
+.empty-state{text-align:center;padding:60px 24px;color:var(--t3);font-size:14px;line-height:2}
+.empty-icon{font-size:32px;margin-bottom:12px;opacity:.5}
+.pt-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.pt-item{display:flex;gap:10px;font-size:13px;color:var(--t2);line-height:1.7;align-items:flex-start}
+.pt-icon{flex-shrink:0;margin-top:3px;font-size:11px}
+.dq-item{display:flex;align-items:flex-start;gap:10px;padding:4px 0;font-size:13px}
+.dq-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.dq-ok{background:rgba(59,184,112,.15);color:var(--grn)}
+.dq-ng{background:rgba(224,80,80,.15);color:var(--red)}
+.fb-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fb-score-item{}
+.fb-score-label{font-size:12px;color:var(--t2);margin-bottom:6px}
+@media(max-width:600px){
+  .score-hero{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .pipe-head,.pipe-row{grid-template-columns:120px 50px 70px 80px 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SETUP BANNER -->
+<div style="background:rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.25);padding:12px 24px;font-size:12px;color:#c9a84c;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  ⚙️ GAS URL：
+  <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" style="background:#0b0c0e;border:1px solid #c9a84c;border-radius:6px;color:#eceef4;font-family:monospace;font-size:12px;padding:5px 10px;width:420px;outline:none">
+  <button onclick="saveGasUrl()" style="background:#c9a84c;color:#0b0c0e;border:none;border-radius:6px;font-size:12px;font-weight:700;padding:6px 14px;cursor:pointer">保存</button>
+  <span id="gasUrlStatus" style="font-size:12px;color:#5a6070"></span>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">WOLF <span>/ SNS採用</span></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" id="tab-screen" onclick="goPage('screen')">📋 書類選考</div>
+    <div class="nav-tab" id="tab-pipeline" onclick="goPage('pipeline')">👥 パイプライン <span class="tab-count" id="cnt-pipeline">0</span></div>
+    <div class="nav-tab" id="tab-interview" onclick="goPage('interview')">🎤 一次面接 <span class="tab-count" id="cnt-interview">0</span></div>
+    <div class="nav-tab" id="tab-final" onclick="goPage('final')">🏁 最終面接 <span class="tab-count" id="cnt-final">0</span></div>
+    <div class="nav-tab" id="tab-feedback" onclick="goPage('feedback')">💬 面接官FB</div>
+    <div class="nav-tab" id="tab-insight" onclick="goPage('insight')">🧠 インサイト</div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: 書類選考
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-screen">
+<div class="wrap">
+  <div class="eyebrow">書類選考</div>
+  <div class="page-title">履歴書スコアリング</div>
+  <div class="page-sub">採用基準に沿ってAIがスコアリング。結果はGoogleスプレッドシートに保存され全員で共有されます。</div>
+
+  <div id="scrInput">
+    <div class="card">
+      <label class="field-label">面接官名</label>
+      <input type="text" id="scrReviewer" placeholder="例：田中">
+    </div>
+    <div class="card">
+      <label class="field-label">候補者名（任意）</label>
+      <input type="text" id="scrName" placeholder="省略可・履歴書から自動取得">
+    </div>
+    <div class="card">
+      <label class="field-label">履歴書・職務経歴書の内容</label>
+      <textarea id="scrText" placeholder="ClaudeにPDFをアップロードして「テキストで出力して」→ここに貼り付け"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="runScreen()">📋 採用基準で書類選考を分析する</button>
+  </div>
+
+  <div class="loading" id="scrLoading">
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="loading-msg" id="scrLoadingMsg">採用基準と照合中...</div>
+  </div>
+
+  <div id="scrResult" style="display:none"></div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: パイプライン
+══════════════════════════════════════════════ -->
+<div class="page" id="page-pipeline">
+<div class="wrap-lg">
+  <div class="eyebrow">パイプライン</div>
+  <div class="page-title">候補者一覧</div>
+
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+    <button class="btn-sm active" id="pf-all" onclick="setPipeFilter('all',this)">すべて</button>
+    <button class="btn-sm" id="pf-pending" onclick="setPipeFilter('pending',this)">選考中</button>
+    <button class="btn-sm" id="pf-advance" onclick="setPipeFilter('advance',this)">✓ 面接進出</button>
+    <button class="btn-sm" id="pf-hired" onclick="setPipeFilter('hired',this)">⭐ 採用</button>
+    <button class="btn-sm" id="pf-rejected" onclick="setPipeFilter('rejected',this)">✕ 不採用</button>
+    <button class="btn-sm" style="margin-left:auto" onclick="loadCandidates()">↺ 更新</button>
+  </div>
+
+  <div class="loading" id="pipeLoading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg">読み込み中...</div></div>
+  <div id="pipeList"></div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: 一次面接
+══════════════════════════════════════════════ -->
+<div class="page" id="page-interview">
+<div class="wrap">
+  <div class="eyebrow">一次面接</div>
+  <div class="page-title">ブリーフィング & 議事録スコアリング</div>
+  <div class="page-sub">書類選考で「面接進出」になった候補者を選択。AIが30分の面接設計を生成します。面接後は議事録を貼り付けてAI自動スコアリング。</div>
+
+  <!-- 候補者選択 -->
+  <div class="card" id="ivSelector">
+    <div class="card-title">候補者を選択</div>
+    <div id="ivCandList"><div class="empty-state"><div class="empty-icon">📋</div>書類選考で「面接に進める」を選択した候補者が表示されます</div></div>
+  </div>
+
+  <div class="loading" id="ivLoading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg" id="ivLoadMsg">ブリーフィングを生成中...</div></div>
+
+  <!-- ブリーフィング & 評価 -->
+  <div id="ivMain" style="display:none">
+    <div class="itabs">
+      <div class="itab active" onclick="switchTab('iv','brief',this)">⏱ 面接ブリーフィング</div>
+      <div class="itab" onclick="switchTab('iv','minutes',this)">📝 議事録スコアリング</div>
+      <div class="itab" onclick="switchTab('iv','fb',this)">💬 面接官所感</div>
+    </div>
+
+    <!-- ブリーフィング -->
+    <div class="ipane active" id="iv-brief">
+      <div class="card" id="ivSummaryCard"></div>
+      <div class="card">
+        <div class="card-title">30分タイムライン</div>
+        <div id="ivTimeline"></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="switchTab('iv','minutes',document.querySelector('#page-interview .itab:nth-child(2)'))">→ 面接後：議事録を貼り付ける</button>
+    </div>
+
+    <!-- 議事録スコアリング -->
+    <div class="ipane" id="iv-minutes">
+      <div class="card">
+        <div class="card-title">一次面接 議事録</div>
+        <label class="field-label">議事録テキストを貼り付け</label>
+        <textarea id="ivMinutesText" style="min-height:200px" placeholder="面接の議事録・メモを貼り付けてください。AIが自動でスコアリングします。"></textarea>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="runIVScoring()">🤖 AIスコアリング実行</button>
+      </div>
+      <div class="loading" id="ivScoringLoading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg">議事録を分析中...</div></div>
+      <div id="ivScoringResult" style="display:none"></div>
+    </div>
+
+    <!-- 面接官所感 -->
+    <div class="ipane" id="iv-fb">
+      <div class="card">
+        <div class="card-title">面接官 所感入力</div>
+        <label class="field-label">面接官名</label>
+        <input type="text" id="ivFbName" placeholder="例：田中">
+        <div style="height:12px"></div>
+        <label class="field-label">主観スコア（1〜10）</label>
+        <div class="star-row" id="ivFbStars"></div>
+        <div style="height:12px"></div>
+        <label class="field-label">良かった点・光った瞬間</label>
+        <textarea id="ivFbGood" style="min-height:80px" placeholder="面接で印象的だった発言・行動など"></textarea>
+        <div style="height:12px"></div>
+        <label class="field-label">懸念点・引っかかった点</label>
+        <textarea id="ivFbConcern" style="min-height:80px" placeholder="気になった点、確認が必要な点など"></textarea>
+        <div style="height:12px"></div>
+        <label class="field-label">一次面接 最終判断</label>
+        <div class="verdict-btns">
+          <button class="vbtn" id="iv-vp" onclick="setVerdict('iv','pass')">◎ 最終へ進む</button>
+          <button class="vbtn" id="iv-vh" onclick="setVerdict('iv','hold')">△ 保留</button>
+          <button class="vbtn" id="iv-vf" onclick="setVerdict('iv','fail')">✕ 見送り</button>
+        </div>
+        <button class="btn btn-green" onclick="saveIVResult()">✓ 一次面接評価を保存する</button>
+        <div class="saved-msg" id="ivSavedMsg">✓ 保存しました</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: 最終面接
+══════════════════════════════════════════════ -->
+<div class="page" id="page-final">
+<div class="wrap">
+  <div class="eyebrow">最終面接</div>
+  <div class="page-title">最終面接 ブリーフィング & 評価</div>
+  <div class="page-sub">一次面接通過者を選択。一次の評価・懸念点を引き継いで最終面接を設計します。</div>
+
+  <div class="card" id="fnSelector">
+    <div class="card-title">候補者を選択（最終面接対象）</div>
+    <div id="fnCandList"><div class="empty-state"><div class="empty-icon">🏁</div>一次面接で「最終へ進む」と記録された候補者が表示されます</div></div>
+  </div>
+
+  <div class="loading" id="fnLoading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg" id="fnLoadMsg">最終面接ブリーフィングを生成中...</div></div>
+
+  <div id="fnMain" style="display:none">
+    <div class="itabs">
+      <div class="itab active" onclick="switchTab('fn','brief',this)">🏁 最終面接ブリーフィング</div>
+      <div class="itab" onclick="switchTab('fn','minutes',this)">📝 議事録スコアリング</div>
+      <div class="itab" onclick="switchTab('fn','verdict',this)">⚖️ 合否 & 所感</div>
+    </div>
+
+    <div class="ipane active" id="fn-brief">
+      <div class="card" id="fnSummaryCard"></div>
+      <div class="card">
+        <div class="card-title">最終面接 重点確認ポイント</div>
+        <div id="fnTimeline"></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="switchTab('fn','minutes',document.querySelector('#page-final .itab:nth-child(2)'))">→ 面接後：議事録を貼り付ける</button>
+    </div>
+
+    <div class="ipane" id="fn-minutes">
+      <div class="card">
+        <div class="card-title">最終面接 議事録</div>
+        <textarea id="fnMinutesText" style="min-height:200px" placeholder="最終面接の議事録・メモを貼り付けてください"></textarea>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="runFNScoring()">🤖 AIスコアリング実行</button>
+      </div>
+      <div class="loading" id="fnScoringLoading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg">議事録を分析中...</div></div>
+      <div id="fnScoringResult" style="display:none"></div>
+    </div>
+
+    <div class="ipane" id="fn-verdict">
+      <div class="card">
+        <div class="card-title">合否判定 & 面接官所感</div>
+        <label class="field-label">面接官名</label>
+        <input type="text" id="fnFbName" placeholder="例：代表 山田">
+        <div style="height:12px"></div>
+        <label class="field-label">総合評価スコア（1〜10）</label>
+        <div class="star-row" id="fnFbStars"></div>
+        <div style="height:12px"></div>
+        <label class="field-label">採用の決め手・懸念点</label>
+        <textarea id="fnFbComment" style="min-height:100px" placeholder="採用 or 不採用の決め手となった点を具体的に記録してください"></textarea>
+        <div style="height:12px"></div>
+        <label class="field-label">最終合否</label>
+        <div class="verdict-btns">
+          <button class="vbtn" id="fn-vp" onclick="setVerdict('fn','pass')">⭐ 採用</button>
+          <button class="vbtn" id="fn-vh" onclick="setVerdict('fn','hold')">△ 保留</button>
+          <button class="vbtn" id="fn-vf" onclick="setVerdict('fn','fail')">✕ 不採用</button>
+        </div>
+        <button class="btn btn-green" onclick="saveFNResult()">✓ 最終評価を保存する</button>
+        <div class="saved-msg" id="fnSavedMsg">✓ 保存しました</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: 面接官フィードバック
+══════════════════════════════════════════════ -->
+<div class="page" id="page-feedback">
+<div class="wrap">
+  <div class="eyebrow">面接官フィードバック</div>
+  <div class="page-title">面接力 振り返りシート</div>
+  <div class="page-sub">面接後に自己評価を入力。AIコーチが改善ポイントを提案します。蓄積データで面接官としての成長を可視化します。</div>
+
+  <div class="card">
+    <div class="card-title">基本情報</div>
+    <label class="field-label">面接官名</label>
+    <input type="text" id="fbName" placeholder="例：田中">
+    <div style="height:12px"></div>
+    <label class="field-label">対象候補者</label>
+    <input type="text" id="fbCandName" placeholder="候補者名">
+    <div style="height:12px"></div>
+    <label class="field-label">面接種別</label>
+    <select id="fbType">
+      <option value="first">一次面接</option>
+      <option value="final">最終面接</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <div class="card-title">スキル別自己評価（各5点満点）</div>
+    <div class="fb-score-grid">
+      <div class="fb-score-item">
+        <div class="fb-score-label">① 事前準備・候補者理解</div>
+        <div class="star-row" id="fb-s1"></div>
+      </div>
+      <div class="fb-score-item">
+        <div class="fb-score-label">② 質問の深さ・引き出し力</div>
+        <div class="star-row" id="fb-s2"></div>
+      </div>
+      <div class="fb-score-item">
+        <div class="fb-score-label">③ 見立ての正確さ（主観排除）</div>
+        <div class="star-row" id="fb-s3"></div>
+      </div>
+      <div class="fb-score-item">
+        <div class="fb-score-label">④ 時間・進行管理</div>
+        <div class="star-row" id="fb-s4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="field-label">今回うまくできた点</label>
+    <textarea id="fbGood" style="min-height:80px" placeholder="例：懸念点の深掘りができた、候補者の本音を引き出せた"></textarea>
+    <div style="height:12px"></div>
+    <label class="field-label">次回改善したい点</label>
+    <textarea id="fbImprove" style="min-height:80px" placeholder="例：時間管理が甘かった、VALUEフィットの確認が不十分だった"></textarea>
+    <div style="height:12px"></div>
+    <label class="field-label">面接全体の自己スコア（1〜10）</label>
+    <div class="star-row" id="fb-self"></div>
+  </div>
+
+  <button class="btn btn-primary" onclick="runFBCoach()">🤖 AIコーチからのフィードバックをもらう</button>
+
+  <div class="loading" id="fbLoading" style="margin-top:16px"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg">面接力を分析中...</div></div>
+
+  <div id="fbCoachResult" style="display:none;margin-top:16px">
+    <div class="card">
+      <div class="card-title">🤖 AIコーチ フィードバック</div>
+      <div class="insight-text" id="fbCoachText"></div>
+    </div>
+    <button class="btn btn-green" style="margin-top:8px" onclick="saveFeedbackRecord()">✓ フィードバックを記録・保存する</button>
+    <div class="saved-msg" id="fbSavedMsg">✓ 保存しました</div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE: インサイト
+══════════════════════════════════════════════ -->
+<div class="page" id="page-insight">
+<div class="wrap">
+  <div class="eyebrow">AI選考インサイト</div>
+  <div class="page-title">採用基準ブラッシュアップ分析</div>
+  <div class="page-sub">蓄積された書類・面接・合否データをAIが分析。採用基準の改善提案を生成します。</div>
+
+  <div class="stat-grid" id="insightStats">
+    <div class="stat-box"><div class="stat-val" id="st-total">—</div><div class="stat-lbl">総候補者</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--grn)" id="st-pass">—</div><div class="stat-lbl">面接進出</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--pur)" id="st-hired">—</div><div class="stat-lbl">採用</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--acc)" id="st-rate">—</div><div class="stat-lbl">採用率</div></div>
+  </div>
+
+  <button class="btn btn-primary" id="insightBtn" onclick="runInsight()" disabled>🧠 AIで採用パターンを分析する</button>
+  <div class="loading" id="insightLoading" style="margin-top:16px"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg">選考データを分析中...</div></div>
+  <div id="insightResult" style="display:none;margin-top:16px">
+    <div class="card">
+      <div class="card-title">🧠 AIインサイト</div>
+      <div class="insight-text" id="insightText"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════
+// CONFIG & STATE
+// ══════════════════════════════════════════
+let GAS_URL = localStorage.getItem('wolf_gas_url') || '';
+let candidates = [];
+let ivSelectedId = null;
+let fnSelectedId = null;
+let ivVerdict = null;
+let fnVerdict = null;
+let ivFbScore = 0;
+let fnFbScore = 0;
+const fbScores = { s1:0, s2:0, s3:0, s4:0, self:0 };
+let fbCoachText = '';
+
+// ══════════════════════════════════════════
+// SETUP
+// ══════════════════════════════════════════
+function setGasUrl() { /* local mode */ }
+
+function initSetup() {
+  const saved = localStorage.getItem('wolf_gas_url') || '';
+  GAS_URL = saved;
+  document.getElementById('gasUrlInput').value = saved;
+  if (saved) {
+    document.getElementById('gasUrlStatus').textContent = '✓ 設定済み';
+    document.getElementById('gasUrlStatus').style.color = '#3bb870';
+    loadCandidates();
+  }
+}
+
+function saveGasUrl() {
+  const url = document.getElementById('gasUrlInput').value.trim();
+  if (!url) return;
+  GAS_URL = url;
+  localStorage.setItem('wolf_gas_url', url);
+  document.getElementById('gasUrlStatus').textContent = '✓ 保存しました';
+  document.getElementById('gasUrlStatus').style.color = '#3bb870';
+  loadCandidates();
+}
+
+// ══════════════════════════════════════════
+// GAS API
+// ══════════════════════════════════════════
+async function gasGet(params) {
+  if (!GAS_URL) throw new Error('GAS URLを設定してください');
+  const url = GAS_URL + '?' + new URLSearchParams(params);
+  const res = await fetch(url);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error);
+  return data.data;
+}
+
+async function gasPost(body) {
+  if (!GAS_URL) throw new Error('GAS URLを設定してください');
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json' }
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error);
+  return data.data;
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'pipeline') renderPipeline();
+  if (name === 'interview') renderIVCandList();
+  if (name === 'final') renderFNCandList();
+  if (name === 'insight') renderInsight();
+}
+
+function switchTab(prefix, name, el) {
+  const page = prefix === 'iv' ? '#page-interview' : '#page-final';
+  document.querySelectorAll(page + ' .itab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll(page + ' .ipane').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById(prefix + '-' + name).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// LOAD CANDIDATES
+// ══════════════════════════════════════════
+async function loadCandidates() {
+  document.getElementById('pipeLoading').classList.add('show');
+  try {
+    candidates = await gasGet({ action: 'getCandidates' });
+    updateCounts();
+    renderPipeline();
+    renderIVCandList();
+    renderFNCandList();
+    renderInsight();
+  } catch(e) {
+    console.error('Load error:', e);
+  }
+  document.getElementById('pipeLoading').classList.remove('show');
+}
+
+function updateCounts() {
+  const advanced = candidates.filter(c => c.decision === 'advance');
+  const finalReady = candidates.filter(c => c.interviewResult?.verdict === 'pass');
+  document.getElementById('cnt-pipeline').textContent = candidates.length;
+  document.getElementById('cnt-interview').textContent = advanced.length;
+  document.getElementById('cnt-final').textContent = finalReady.length;
+}
+
+// ══════════════════════════════════════════
+// SCREENING
+// ══════════════════════════════════════════
+const SCREEN_PROMPT_UNUSED = `あなたは株式会社ウルフのSNS運用ディレクター採用担当AIです。
+採用基準に厳密に従い書類選考を行い、以下のJSONのみで回答（バッククォート不要）：
+
+【即不合格】1年未満離職3回以上/PC経験なし/他責退職理由のみ/35歳以上/外国籍/年収450万以上
+
+【評価軸】
+学歴(20点): S旧帝・早慶上智MARCH上位海外=18-20 / A MARCH関関同立=14-17 / B他4大=10-13 / C専短=6-9 / D高卒=0-5
+職歴(20点): S外資大手IT=18-20 / A中堅ベンチャー広告=14-17 / B一般事務営業=10-13 / C単純作業=0-9
+SNS実務(25点): ディレクター実績数値あり=22-25 / SNS運用広告制作=15-21 / デジマ周辺=8-14 / なし=0-7
+能動性自走力(20点): 能動動詞複数=17-20 / 一部=10-16 / 受動のみ=0-9
+クライアント折衝(15点): 直接提案明確=12-15 / 間接=7-11 / なし=0-6
+
+{
+  "candidate_name":"","age":0,
+  "disqualify_checks":{"short_term":{"result":false,"detail":""},"no_pc":{"result":false,"detail":""},"passive_resign":{"result":false,"detail":""},"age_over":{"result":false,"detail":""},"foreign":{"result":false,"detail":""},"salary_over":{"result":false,"detail":""}},
+  "is_disqualified":false,"disqualify_reason":"",
+  "scores":{"education":{"score":0,"max":20,"grade":"B","comment":""},"work_history":{"score":0,"max":20,"grade":"B","comment":""},"sns_experience":{"score":0,"max":25,"comment":""},"autonomy":{"score":0,"max":20,"comment":""},"client_engagement":{"score":0,"max":15,"comment":""}},
+  "total_score":0,"verdict":"pass","verdict_label":"面接進行推奨","verdict_summary":"",
+  "strengths":[],"concerns":[],"autonomy_assessment":"","one_candidate_pass":false
+}`;
+
+const SCREEN_MSGS = ['採用基準と照合中...','即不合格ラインを確認中...','学歴・職歴を評価中...','能動性・自走力を分析中...','スコアを算出中...'];
+
+async function runScreen() {
+  if (!GAS_URL) { alert('上部のGAS URLを設定してください'); return; }
+  const text = document.getElementById('scrText').value.trim();
+  if (!text) { alert('履歴書の内容を貼り付けてください'); return; }
+  document.getElementById('scrInput').style.display = 'none';
+  showLoading('scrLoading', SCREEN_MSGS);
+
+  try {
+    const d = await callClaude('analyzeResume', { text });
+    const nameInput = document.getElementById('scrName').value.trim();
+    if (nameInput) d.candidate_name = nameInput;
+    hideLoading('scrLoading');
+    renderScreenResult(d, text);
+  } catch(e) {
+    hideLoading('scrLoading');
+    document.getElementById('scrInput').style.display = 'block';
+    alert('エラーが発生しました：' + e.message);
+  }
+}
+
+function renderScreenResult(d, resumeText) {
+  const el = document.getElementById('scrResult');
+  el.style.display = 'block';
+
+  const dqItems = [
+    {key:'short_term',label:'短期離職繰り返し（1年未満×3回以上）'},
+    {key:'no_pc',label:'PC・デジタル業務経験なし'},
+    {key:'passive_resign',label:'退職理由が他責・曖昧のみ'},
+    {key:'age_over',label:'35歳以上'},
+    {key:'foreign',label:'外国籍'},
+    {key:'salary_over',label:'現年収450万円以上'},
+  ];
+  const dqHTML = dqItems.map(item => {
+    const c = d.disqualify_checks[item.key];
+    const ng = c?.result === true;
+    return `<div class="dq-item"><div class="dq-dot ${ng?'dq-ng':'dq-ok'}">${ng?'✕':'✓'}</div>
+    <span style="color:${ng?'var(--red)':'var(--t2)'}">${item.label}${c?.detail?`<span style="color:var(--t3);font-size:12px;margin-left:6px">— ${c.detail}</span>`:''}</span></div>`;
+  }).join('');
+
+  const tp = d.total_score / 100;
+  const sc = tp>=.75?'g':tp>=.5?'y':'r';
+  const scoreKeys = ['education','work_history','sns_experience','autonomy','client_engagement'];
+  const scoreLabels = ['学歴','前職・職歴','SNS・デジタル実務','能動性・自走力','クライアント折衝'];
+  const scoreEmphs = [false,false,true,true,false];
+  const scoreGrades = [true,true,false,false,false];
+  const gradeMap = {S:'gs',A:'ga',B:'gb',C:'gc',D:'gd'};
+
+  const rows = scoreKeys.map((k,i) => {
+    const s = d.scores[k]; const p = s.score/s.max;
+    const bc = p>=.75?'bf-g':p>=.5?'bf-y':'bf-r';
+    return `<div class="crit-row">
+      <div class="crit-name">${scoreLabels[i]}${scoreEmphs[i]?'<span class="tag-key">重視</span>':''}${scoreGrades[i]&&s.grade?`<span class="grade-badge ${gradeMap[s.grade]||'gb'}">${s.grade}</span>`:''}</div>
+      <div class="bar-bg"><div class="bar-fill ${bc}" style="width:${Math.round(p*100)}%"></div></div>
+      <div class="crit-pts">${s.score}<span style="color:var(--t3);font-size:10px">/${s.max}</span></div>
+    </div>
+    <div class="crit-sub">${s.comment}</div>`;
+  }).join('');
+
+  el.innerHTML = `
+    ${d.one_candidate_pass?`<div style="background:rgba(155,114,232,.1);border:1px solid rgba(155,114,232,.3);border-radius:var(--r);padding:14px 20px;margin-bottom:14px;font-size:13px;color:var(--pur)">⭐ <strong>一発合格ライン：</strong>SNS運用ディレクター実務経験あり（数値明記）</div>`:''}
+    <div class="${d.is_disqualified?'card':'card'}" style="border-color:${d.is_disqualified?'rgba(224,80,80,.3)':'rgba(59,184,112,.2)'};background:${d.is_disqualified?'rgba(224,80,80,.06)':'rgba(59,184,112,.04)'}">
+      <div class="card-title" style="color:${d.is_disqualified?'var(--red)':'var(--grn)'}">${d.is_disqualified?'⚠ 即不合格判定':'✓ 即不合格チェック — 全項目クリア'}</div>
+      ${dqHTML}
+      ${d.is_disqualified?`<div style="margin-top:12px;padding:10px 14px;background:rgba(224,80,80,.06);border-radius:8px;font-size:13px;color:var(--red)"><strong>判定理由：</strong>${d.disqualify_reason}</div>`:''}
+    </div>
+    <div class="score-hero">
+      <div class="hcard accent">
+        <div class="hcard-lbl">総合スコア</div>
+        <div class="hcard-val ${sc}">${d.total_score}<span style="font-size:14px;color:var(--t3)">/100</span></div>
+        <div class="verdict-pill ${d.verdict==='pass'?'vp-pass':d.verdict==='fail'?'vp-fail':'vp-review'}">${d.verdict_label}</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-lbl">候補者</div>
+        <div style="font-size:15px;font-weight:700;margin-top:6px">${d.candidate_name||'不明'}</div>
+        <div style="font-size:12px;color:var(--t3);font-family:var(--mono);margin-top:4px">${d.age?d.age+'歳':'年齢不明'}</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-lbl">達成率</div>
+        <div class="hcard-val ${sc}">${Math.round(tp*100)}<span style="font-size:14px;color:var(--t3)">%</span></div>
+        <div style="font-size:11px;color:var(--t3);margin-top:6px;font-family:var(--mono)">推奨ライン70%</div>
+      </div>
+    </div>
+    <div class="card" style="font-size:13px;color:var(--t2);line-height:1.8">${d.verdict_summary}</div>
+    <div class="card"><div class="card-title">評価項目別スコア</div>${rows}</div>
+    <div class="card"><div class="card-title">能動性・自走力 詳細評価</div><div style="font-size:13px;color:var(--t2);line-height:1.85">${d.autonomy_assessment}</div></div>
+    <div class="card"><div class="card-title">書類上の強み</div><ul class="pt-list">${(d.strengths||[]).map(s=>`<li class="pt-item"><span class="pt-icon" style="color:var(--grn)">◆</span>${s}</li>`).join('')}</ul></div>
+    <div class="card"><div class="card-title">懸念点</div><ul class="pt-list">${(d.concerns||[]).map(c=>`<li class="pt-item"><span class="pt-icon" style="color:var(--ylw)">▲</span>${c}</li>`).join('')}</ul></div>
+    <div class="card" style="border-color:var(--acc)">
+      <div class="card-title">📌 選考判断を記録する</div>
+      <textarea id="scrDecisionNote" style="min-height:60px;margin-bottom:10px" placeholder="メモ（任意）"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn-advance" onclick="saveScreenResult(true,'${JSON.stringify(d).replace(/'/g,"&#39;")}','${encodeURIComponent(resumeText)}')">✓ 面接に進める</button>
+        <button class="btn-decline" onclick="saveScreenResult(false,'${JSON.stringify(d).replace(/'/g,"&#39;")}','${encodeURIComponent(resumeText)}')">✗ 見送り</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost" style="margin-top:8px" onclick="resetScreen()">← 別の履歴書を分析する</button>`;
+}
+
+async function saveScreenResult(advance, dStr, resumeEnc) {
+  const d = JSON.parse(dStr.replace(/&#39;/g,"'"));
+  const resumeText = decodeURIComponent(resumeEnc);
+  const note = document.getElementById('scrDecisionNote')?.value || '';
+  const reviewer = document.getElementById('scrReviewer').value || '';
+  const now = new Date().toISOString();
+
+  try {
+    const result = await gasPost({
+      action: 'saveCandidate',
+      data: {
+        ...d,
+        decision: advance ? 'advance' : 'decline',
+        decisionNote: note,
+        decidedAt: now,
+        resumeText,
+        reviewer,
+        createdAt: now
+      }
+    });
+
+    const label = advance ? '面接進出として保存しました ✓' : '見送りとして保存しました ✓';
+    document.getElementById('scrResult').innerHTML += `<div class="saved-msg" style="display:block;margin-top:8px">${label}</div>`;
+    candidates = await gasGet({ action: 'getCandidates' });
+    updateCounts();
+  } catch(e) {
+    alert('保存エラー：' + e.message);
+  }
+}
+
+function resetScreen() {
+  document.getElementById('scrResult').style.display = 'none';
+  document.getElementById('scrResult').innerHTML = '';
+  document.getElementById('scrInput').style.display = 'block';
+  document.getElementById('scrText').value = '';
+  document.getElementById('scrName').value = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════
+// PIPELINE
+// ══════════════════════════════════════════
+let pipeFilter = 'all';
+function setPipeFilter(f, btn) {
+  pipeFilter = f;
+  document.querySelectorAll('#page-pipeline .btn-sm').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPipeline();
+}
+
+function renderPipeline() {
+  const el = document.getElementById('pipeList');
+  if (candidates.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>まだ候補者がいません。書類選考タブから分析してください。</div>';
+    return;
+  }
+  let list = candidates;
+  if (pipeFilter === 'advance') list = candidates.filter(c => c.decision === 'advance');
+  if (pipeFilter === 'pending') list = candidates.filter(c => !c.hiringResult && c.decision === 'advance');
+  if (pipeFilter === 'hired')   list = candidates.filter(c => c.hiringResult === 'hired');
+  if (pipeFilter === 'rejected')list = candidates.filter(c => c.hiringResult === 'rejected' || c.decision === 'decline');
+
+  const sc = (p) => p>=.75?'var(--grn)':p>=.5?'var(--ylw)':'var(--red)';
+
+  const stageHTML = (c) => {
+    const badges = [];
+    if (c.decision === 'advance') badges.push(`<span class="stage-badge done">書類✓</span>`);
+    else if (c.decision === 'decline') badges.push(`<span class="stage-badge rejected">書類✕</span>`);
+    else badges.push(`<span class="stage-badge">書類審査中</span>`);
+    if (c.interviewResult) {
+      const v = c.interviewResult.verdict;
+      badges.push(`<span class="stage-badge ${v==='pass'?'done':v==='fail'?'rejected':'active'}">一次${v==='pass'?'✓':v==='fail'?'✕':'保留'}</span>`);
+    }
+    if (c.finalInterviewResult) {
+      const v = c.finalInterviewResult.verdict;
+      badges.push(`<span class="stage-badge ${v==='pass'?'hired':v==='fail'?'rejected':'active'}">最終${v==='pass'?'✓':v==='fail'?'✕':'保留'}</span>`);
+    }
+    return badges.join('');
+  };
+
+  el.innerHTML = `
+    <div class="pipe-head">
+      <div>候補者</div><div>年齢</div><div>書類PT</div><div>一次</div><div>最終</div><div>合否</div><div>選考ステージ</div><div>登録日</div>
+    </div>
+    ${list.map(c => {
+      const tp = c.total_score/100;
+      const ivScore = c.interviewResult?.aiScoreTotal||'—';
+      const fnScore = c.finalInterviewResult?.aiScoreTotal||'—';
+      const hireLabel = c.hiringResult==='hired'?'<span style="color:var(--pur)">⭐採用</span>':c.hiringResult==='rejected'?'<span style="color:var(--red)">✕不採用</span>':'—';
+      const date = c.createdAt ? new Date(c.createdAt).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'}) : '—';
+      return `<div class="pipe-row" onclick="openCandDetail('${c.id}')">
+        <div><div class="pipe-name">${c.candidate_name||'不明'}</div></div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--t2)">${c.age||'—'}</div>
+        <div class="pipe-score" style="color:${sc(tp)}">${c.total_score}</div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--t2)">${ivScore}</div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--t2)">${fnScore}</div>
+        <div style="font-size:12px">${hireLabel}</div>
+        <div class="cand-badges">${stageHTML(c)}</div>
+        <div style="font-size:11px;color:var(--t3);font-family:var(--mono)">${date}</div>
+      </div>`;
+    }).join('')}`;
+}
+
+function openCandDetail(id) {
+  const c = candidates.find(x => x.id === id);
+  if (!c) return;
+  alert(`【${c.candidate_name||'不明'}】\n書類スコア: ${c.total_score}点\n一次面接: ${c.interviewResult?c.interviewResult.verdict:'未実施'}\n最終面接: ${c.finalInterviewResult?c.finalInterviewResult.verdict:'未実施'}\n合否: ${c.hiringResult||'未確定'}`);
+}
+
+// ══════════════════════════════════════════
+// INTERVIEW - BRIEF GENERATION
+// ══════════════════════════════════════════
+function renderIVCandList() {
+  const list = candidates.filter(c => c.decision === 'advance');
+  const el = document.getElementById('ivCandList');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>書類選考で「面接に進める」と記録された候補者が表示されます</div>';
+    return;
+  }
+  el.innerHTML = '<div class="cand-grid">' + list.map(c => {
+    const sc = c.total_score>=70?'var(--grn)':c.total_score>=50?'var(--ylw)':'var(--red)';
+    const done = c.interviewResult ? ' <span style="color:var(--grn);font-size:11px">✓実施済</span>' : '';
+    return `<div class="cand-card ${ivSelectedId===c.id?'selected':''}" onclick="selectIVCand('${c.id}')">
+      <div>
+        <div class="cand-name">${c.candidate_name||'不明'}${done}</div>
+        <div class="cand-meta">${c.age?c.age+'歳 · ':''}書類 ${c.total_score}pt</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:16px;color:${sc}">${c.total_score}</div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+async function selectIVCand(id) {
+  ivSelectedId = id;
+  renderIVCandList();
+  document.getElementById('ivMain').style.display = 'none';
+  showLoading('ivLoading', ['書類データを読み込み中...','懸念点を特定中...','30分タイムラインを設計中...','質問をカスタマイズ中...']);
+
+  const c = candidates.find(x => x.id === id);
+  try {
+    const d = await callClaude('generateIVBrief', { candidate: {name:c.candidate_name,age:c.age,total_score:c.total_score,scores:c.scores,strengths:c.strengths,concerns:c.concerns,verdict_summary:c.verdict_summary,autonomy_assessment:c.autonomy_assessment} });
+    hideLoading('ivLoading');
+    renderIVBrief(c, d);
+    document.getElementById('ivMain').style.display = 'block';
+    initStars('ivFbStars', 10, v => ivFbScore = v);
+    switchTab('iv', 'brief', document.querySelector('#page-interview .itab:first-child'));
+  } catch(e) {
+    hideLoading('ivLoading');
+    alert('生成エラー：' + e.message);
+  }
+}
+
+function renderIVBrief(c, d) {
+  const summaryHTML = (d.summary_points||[]).map(p=>`
+    <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--b1);font-size:13px">
+      <div style="min-width:72px;color:var(--t3);font-size:11px;font-family:var(--mono);padding-top:2px">${p.label}</div>
+      <div style="color:var(--t2);line-height:1.7">${p.text}</div>
+    </div>`).join('');
+  document.getElementById('ivSummaryCard').innerHTML = `<div class="card-title">候補者サマリー — ${c.candidate_name||'不明'}</div>${summaryHTML}`;
+
+  const phMap = {open:'ph-open',dig:'ph-dig',fit:'ph-fit',sell:'ph-sell',close:'ph-close'};
+  const tlHTML = (d.timeline||[]).map(blk => {
+    const qs = (blk.questions||[]).map(q=>`<div class="q-item ${q.type==='must'?'must':q.type==='concern'?'concern':''}">
+      <span class="q-tag ${q.type==='must'?'qt-must':q.type==='concern'?'qt-concern':'qt-std'}">${q.type==='must'?'MUST':q.type==='concern'?'懸念深掘':'STD'}</span>
+      <div class="q-main">${q.text}</div>
+      ${q.intent?`<div class="q-intent">→ ${q.intent}</div>`:''}
+    </div>`).join('');
+    return `<div class="tl-block">
+      <div class="tl-time">${blk.time}</div>
+      <div>
+        <div class="tl-label">${blk.phase_label}（${blk.duration}）<span class="phase-tag ${phMap[blk.phase]||''}">${blk.phase}</span></div>
+        ${blk.description?`<div class="tl-sub">${blk.description}</div>`:''}
+        ${qs}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('ivTimeline').innerHTML = tlHTML;
+  window._ivScoreItems = d.score_items;
+}
+
+// ── 議事録スコアリング ──
+async function runIVScoring() {
+  const text = document.getElementById('ivMinutesText').value.trim();
+  if (!text) { alert('議事録を貼り付けてください'); return; }
+  const c = candidates.find(x => x.id === ivSelectedId);
+  showLoading('ivScoringLoading', ['議事録を読み込み中...','発言を分析中...','スコアを算出中...']);
+  document.getElementById('ivScoringResult').style.display = 'none';
+
+  try {
+    const d = await callClaude('scoreIVMinutes', { candidateName: c?.candidate_name||'不明', minutes: text });
+    hideLoading('ivScoringLoading');
+    renderIVScoringResult(d, text);
+    window._ivMinutesText = text;
+    window._ivAiScore = d;
+  } catch(e) {
+    hideLoading('ivScoringLoading');
+    alert('エラー：' + e.message);
+  }
+}
+
+function renderIVScoringResult(d, text) {
+  const el = document.getElementById('ivScoringResult');
+  el.style.display = 'block';
+  const tp = d.total_score/30;
+  const sc = tp>=.75?'var(--grn)':tp>=.5?'var(--ylw)':'var(--red)';
+  const scoreItems = [
+    {key:'autonomy',label:'自走力・主体性',max:10},
+    {key:'value_fit',label:'VALUEフィット',max:10},
+    {key:'achievement',label:'実績の具体性',max:10},
+  ];
+  const rows = scoreItems.map(item => {
+    const s = d.score_detail[item.key]; const p = s.score/item.max;
+    const bc = p>=.75?'bf-g':p>=.5?'bf-y':'bf-r';
+    return `<div class="crit-row">
+      <div class="crit-name">${item.label}</div>
+      <div class="bar-bg"><div class="bar-fill ${bc}" style="width:${Math.round(p*100)}%"></div></div>
+      <div class="crit-pts">${s.score}<span style="color:var(--t3);font-size:10px">/${item.max}</span></div>
+    </div><div class="crit-sub">${s.comment}</div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="score-hero" style="grid-template-columns:1fr 1fr">
+        <div class="hcard accent"><div class="hcard-lbl">AI スコア</div><div class="hcard-val" style="color:${sc}">${d.total_score}<span style="font-size:14px;color:var(--t3)">/30</span></div></div>
+        <div class="hcard"><div class="hcard-lbl">評価サマリー</div><div style="font-size:12px;color:var(--t2);margin-top:6px;line-height:1.6">${d.ai_summary?.slice(0,80)||'—'}...</div></div>
+      </div>
+      ${rows}
+    </div>
+    <div class="card"><div class="card-title">重要発言</div><ul class="pt-list">${(d.key_quotes||[]).map(q=>`<li class="pt-item"><span class="pt-icon" style="color:var(--acc)">「</span>${q}</li>`).join('')}</ul></div>
+    <div class="card"><div class="card-title">🟢 グリーンフラグ</div><ul class="pt-list">${(d.green_flags||[]).map(f=>`<li class="pt-item"><span class="pt-icon" style="color:var(--grn)">◆</span>${f}</li>`).join('')}</ul></div>
+    <div class="card"><div class="card-title">🔴 レッドフラグ</div><ul class="pt-list">${(d.red_flags||[]).map(f=>`<li class="pt-item"><span class="pt-icon" style="color:var(--red)">▲</span>${f}</li>`).join('')}</ul></div>
+    <div style="font-size:13px;color:var(--grn);padding:10px 0">→ 「面接官所感」タブで所感を入力して保存してください</div>`;
+}
+
+async function saveIVResult() {
+  if (!ivSelectedId) { alert('候補者を選択してください'); return; }
+  const c = candidates.find(x => x.id === ivSelectedId);
+  const data = {
+    action: 'saveInterview',
+    data: {
+      candidateId: ivSelectedId,
+      candidateName: c?.candidate_name || '',
+      type: 'first',
+      interviewerName: document.getElementById('ivFbName').value,
+      interviewedAt: new Date().toISOString(),
+      minutesText: window._ivMinutesText || '',
+      aiScoreTotal: window._ivAiScore?.total_score || 0,
+      aiScoreDetail: window._ivAiScore?.score_detail || {},
+      aiSummary: window._ivAiScore?.ai_summary || '',
+      keyQuotes: window._ivAiScore?.key_quotes || [],
+      redFlags: window._ivAiScore?.red_flags || [],
+      greenFlags: window._ivAiScore?.green_flags || [],
+      interviewerScore: ivFbScore,
+      interviewerComment: (document.getElementById('ivFbGood').value||'') + '\n\n懸念：' + (document.getElementById('ivFbConcern').value||''),
+      verdict: ivVerdict || 'hold'
+    }
+  };
+  try {
+    await gasPost(data);
+    const msg = document.getElementById('ivSavedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+    candidates = await gasGet({ action: 'getCandidates' });
+    updateCounts();
+    renderFNCandList();
+  } catch(e) {
+    alert('保存エラー：' + e.message);
+  }
+}
+
+// ══════════════════════════════════════════
+// FINAL INTERVIEW
+// ══════════════════════════════════════════
+function renderFNCandList() {
+  const list = candidates.filter(c => c.interviewResult?.verdict === 'pass');
+  const el = document.getElementById('fnCandList');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🏁</div>一次面接で「最終へ進む」と記録された候補者が表示されます</div>';
+    return;
+  }
+  el.innerHTML = '<div class="cand-grid">' + list.map(c => {
+    const done = c.finalInterviewResult ? ' <span style="color:var(--grn);font-size:11px">✓実施済</span>' : '';
+    return `<div class="cand-card ${fnSelectedId===c.id?'selected':''}" onclick="selectFNCand('${c.id}')">
+      <div>
+        <div class="cand-name">${c.candidate_name||'不明'}${done}</div>
+        <div class="cand-meta">書類 ${c.total_score}pt / 一次 ${c.interviewResult?.aiScoreTotal||'—'}pt</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--pur)">最終</div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+async function selectFNCand(id) {
+  fnSelectedId = id;
+  renderFNCandList();
+  document.getElementById('fnMain').style.display = 'none';
+  showLoading('fnLoading', ['一次面接データを読み込み中...','深掘りポイントを抽出中...','最終面接を設計中...']);
+
+  const c = candidates.find(x => x.id === id);
+  try {
+    const d = await callClaude('generateFNBrief', { candidate: {name:c.candidate_name,total_score:c.total_score,strengths:c.strengths,concerns:c.concerns,interviewResult:c.interviewResult} });
+    hideLoading('fnLoading');
+    renderFNBrief(c, d);
+    document.getElementById('fnMain').style.display = 'block';
+    initStars('fnFbStars', 10, v => fnFbScore = v);
+    switchTab('fn', 'brief', document.querySelector('#page-final .itab:first-child'));
+  } catch(e) {
+    hideLoading('fnLoading');
+    alert('生成エラー：' + e.message);
+  }
+}
+
+function renderFNBrief(c, d) {
+  const summaryHTML = (d.summary_points||[]).map(p=>`
+    <div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--b1);font-size:13px">
+      <div style="min-width:80px;color:var(--t3);font-size:11px;font-family:var(--mono);padding-top:2px">${p.label}</div>
+      <div style="color:var(--t2);line-height:1.7">${p.text}</div>
+    </div>`).join('');
+
+  const pitchHTML = (d.company_pitch_points||[]).map(p=>`<li class="pt-item"><span class="pt-icon" style="color:var(--pur)">→</span>${p}</li>`).join('');
+
+  document.getElementById('fnSummaryCard').innerHTML = `
+    <div class="card-title">最終面接 候補者サマリー — ${c.candidate_name||'不明'}</div>
+    ${summaryHTML}
+    ${d.key_focus_areas?.length?`<div style="margin-top:14px"><div class="card-title">🎯 重点確認事項</div><ul class="pt-list">${d.key_focus_areas.map(f=>`<li class="pt-item"><span class="pt-icon" style="color:var(--acc)">◆</span>${f}</li>`).join('')}</ul></div>`:''}
+    ${pitchHTML?`<div style="margin-top:14px"><div class="card-title">💡 会社側の魅力伝達ポイント</div><ul class="pt-list">${pitchHTML}</ul></div>`:''}`;
+
+  const phMap = {open:'ph-open',dig:'ph-dig',fit:'ph-fit',sell:'ph-sell',close:'ph-close'};
+  const tlHTML = (d.timeline||[]).map(blk => {
+    const qs = (blk.questions||[]).map(q=>`<div class="q-item ${q.type==='must'?'must':q.type==='concern'?'concern':''}">
+      <span class="q-tag ${q.type==='must'?'qt-must':q.type==='concern'?'qt-concern':'qt-std'}">${q.type==='must'?'MUST':q.type==='concern'?'懸念確認':'STD'}</span>
+      <div class="q-main">${q.text}</div>
+      ${q.intent?`<div class="q-intent">→ ${q.intent}</div>`:''}
+    </div>`).join('');
+    return `<div class="tl-block">
+      <div class="tl-time">${blk.time}</div>
+      <div><div class="tl-label">${blk.phase_label}（${blk.duration}）<span class="phase-tag ${phMap[blk.phase]||''}">${blk.phase}</span></div>${blk.description?`<div class="tl-sub">${blk.description}</div>`:''}${qs}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('fnTimeline').innerHTML = tlHTML;
+}
+
+async function runFNScoring() {
+  const text = document.getElementById('fnMinutesText').value.trim();
+  if (!text) { alert('議事録を貼り付けてください'); return; }
+  const c = candidates.find(x => x.id === fnSelectedId);
+  showLoading('fnScoringLoading', ['最終面接議事録を分析中...','総合評価を算出中...']);
+  document.getElementById('fnScoringResult').style.display = 'none';
+
+  try {
+    const d = await callClaude('scoreFNMinutes', { candidateName: c?.candidate_name||'不明', minutes: text });
+    hideLoading('fnScoringLoading');
+    window._fnMinutesText = text;
+    window._fnAiScore = d;
+    const el = document.getElementById('fnScoringResult');
+    el.style.display = 'block';
+    const tp = d.total_score/30;
+    const sc = tp>=.75?'var(--grn)':tp>=.5?'var(--ylw)':'var(--red)';
+    el.innerHTML = `
+      <div class="card">
+        <div class="score-hero" style="grid-template-columns:1fr 1fr">
+          <div class="hcard accent"><div class="hcard-lbl">最終AI スコア</div><div class="hcard-val" style="color:${sc}">${d.total_score}<span style="font-size:14px;color:var(--t3)">/30</span></div></div>
+          <div class="hcard"><div class="hcard-lbl">採用推奨</div><div style="font-size:13px;color:var(--t2);margin-top:6px;line-height:1.6">${d.hiring_recommendation?.slice(0,80)||'—'}</div></div>
+        </div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.8;margin-top:10px">${d.ai_summary||''}</div>
+      </div>
+      <div class="card"><div class="card-title">重要発言</div><ul class="pt-list">${(d.key_quotes||[]).map(q=>`<li class="pt-item"><span class="pt-icon" style="color:var(--acc)">「</span>${q}</li>`).join('')}</ul></div>
+      <div style="font-size:13px;color:var(--grn);padding:10px 0">→「合否 & 所感」タブで最終判断を記録してください</div>`;
+  } catch(e) {
+    hideLoading('fnScoringLoading');
+    alert('エラー：' + e.message);
+  }
+}
+
+async function saveFNResult() {
+  if (!fnSelectedId) return;
+  const c = candidates.find(x => x.id === fnSelectedId);
+  try {
+    await gasPost({
+      action: 'saveFinalInterview',
+      data: {
+        candidateId: fnSelectedId,
+        candidateName: c?.candidate_name || '',
+        type: 'final',
+        interviewerName: document.getElementById('fnFbName').value,
+        interviewedAt: new Date().toISOString(),
+        minutesText: window._fnMinutesText || '',
+        aiScoreTotal: window._fnAiScore?.total_score || 0,
+        aiScoreDetail: window._fnAiScore?.score_detail || {},
+        aiSummary: window._fnAiScore?.ai_summary || '',
+        keyQuotes: window._fnAiScore?.key_quotes || [],
+        redFlags: window._fnAiScore?.red_flags || [],
+        greenFlags: window._fnAiScore?.green_flags || [],
+        interviewerScore: fnFbScore,
+        interviewerComment: document.getElementById('fnFbComment').value,
+        verdict: fnVerdict || 'hold'
+      }
+    });
+    const msg = document.getElementById('fnSavedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+    candidates = await gasGet({ action: 'getCandidates' });
+    updateCounts();
+    renderPipeline();
+  } catch(e) {
+    alert('保存エラー：' + e.message);
+  }
+}
+
+// ══════════════════════════════════════════
+// FEEDBACK (面接官FB)
+// ══════════════════════════════════════════
+function initFeedbackStars() {
+  initStars('fb-s1', 5, v => fbScores.s1 = v);
+  initStars('fb-s2', 5, v => fbScores.s2 = v);
+  initStars('fb-s3', 5, v => fbScores.s3 = v);
+  initStars('fb-s4', 5, v => fbScores.s4 = v);
+  initStars('fb-self', 10, v => fbScores.self = v);
+}
+
+async function runFBCoach() {
+  const name = document.getElementById('fbName').value;
+  const candName = document.getElementById('fbCandName').value;
+  const type = document.getElementById('fbType').value;
+  const good = document.getElementById('fbGood').value;
+  const improve = document.getElementById('fbImprove').value;
+  showLoading('fbLoading', ['面接力を分析中...','改善ポイントを抽出中...','コーチングコメントを生成中...']);
+  document.getElementById('fbCoachResult').style.display = 'none';
+
+  try {
+    const text = await callClaudeRaw('generateFBCoach', { data: { interviewerName:name, candidateName:candName, interviewType:type, preparednessScore:fbScores.s1, questionQualityScore:fbScores.s2, assessmentAccuracy:fbScores.s3, timeManagement:fbScores.s4, selfScore:fbScores.self, goodPoints:good, improvements:improve } });
+    hideLoading('fbLoading');
+    fbCoachText = text;
+    document.getElementById('fbCoachText').textContent = text;
+    document.getElementById('fbCoachResult').style.display = 'block';
+  } catch(e) {
+    hideLoading('fbLoading');
+    alert('エラー：' + e.message);
+  }
+}
+
+async function saveFeedbackRecord() {
+  try {
+    await gasPost({
+      action: 'saveFeedback',
+      data: {
+        interviewerName: document.getElementById('fbName').value,
+        candidateName: document.getElementById('fbCandName').value,
+        interviewType: document.getElementById('fbType').value,
+        preparednessScore: fbScores.s1,
+        questionQualityScore: fbScores.s2,
+        assessmentAccuracy: fbScores.s3,
+        timeManagement: fbScores.s4,
+        goodPoints: document.getElementById('fbGood').value,
+        improvements: document.getElementById('fbImprove').value,
+        selfScore: fbScores.self,
+        aiCoachComment: fbCoachText
+      }
+    });
+    const msg = document.getElementById('fbSavedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  } catch(e) {
+    alert('保存エラー：' + e.message);
+  }
+}
+
+// ══════════════════════════════════════════
+// INSIGHT
+// ══════════════════════════════════════════
+function renderInsight() {
+  const total = candidates.length;
+  const passed = candidates.filter(c => c.decision === 'advance').length;
+  const hired = candidates.filter(c => c.hiringResult === 'hired').length;
+  const rate = total > 0 ? Math.round(hired/total*100)+'%' : '—';
+  document.getElementById('st-total').textContent = total;
+  document.getElementById('st-pass').textContent = passed;
+  document.getElementById('st-hired').textContent = hired;
+  document.getElementById('st-rate').textContent = rate;
+
+  const btn = document.getElementById('insightBtn');
+  const ok = candidates.filter(c => c.decision).length >= 3;
+  btn.disabled = !ok;
+  btn.textContent = ok ? `🧠 AIで採用パターンを分析する（${candidates.filter(c=>c.decision).length}件のデータ）` : `🧠 AI分析には3件以上の選考データが必要です`;
+}
+
+async function runInsight() {
+  const decided = candidates.filter(c => c.decision && c.scores);
+  if (decided.length < 3) return;
+  showLoading('insightLoading', ['選考データを照合中...','採用パターンを分析中...','改善提案を生成中...']);
+  document.getElementById('insightResult').style.display = 'none';
+
+  const summary = decided.map(c => ({
+    name: c.candidate_name, score: c.total_score,
+    decision: c.decision, hiringResult: c.hiringResult,
+    scores: Object.fromEntries(Object.entries(c.scores||{}).map(([k,v])=>[k,v.score])),
+    ivScore: c.interviewResult?.aiScoreTotal,
+    fnScore: c.finalInterviewResult?.aiScoreTotal,
+    ivVerdict: c.interviewResult?.verdict,
+    fnVerdict: c.finalInterviewResult?.verdict,
+    concerns: c.concerns
+  }));
+
+  try {
+    const text = await callClaudeRaw('generateInsight', { candidates: summary });
+    hideLoading('insightLoading');
+    document.getElementById('insightText').textContent = text;
+    document.getElementById('insightResult').style.display = 'block';
+  } catch(e) {
+    hideLoading('insightLoading');
+    alert('エラー：' + e.message);
+  }
+}
+
+// ══════════════════════════════════════════
+// CLAUDE API
+// ══════════════════════════════════════════
+// Claude呼び出しはすべてGAS経由（APIキー不要）
+async function callClaude(action, payload) {
+  const result = await gasPost({ action, ...payload });
+  return result;
+}
+async function callClaudeRaw(action, payload) {
+  const result = await gasPost({ action, ...payload });
+  return result.text || '';
+}
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+let _loadingInterval = null;
+function showLoading(id, msgs) {
+  document.getElementById(id).classList.add('show');
+  let i = 0;
+  const msgEl = document.querySelector(`#${id} .loading-msg`);
+  if (msgEl && msgs) {
+    msgEl.textContent = msgs[0];
+    _loadingInterval = setInterval(() => { i=(i+1)%msgs.length; msgEl.textContent=msgs[i]; }, 1800);
+  }
+}
+function hideLoading(id) {
+  document.getElementById(id).classList.remove('show');
+  if (_loadingInterval) { clearInterval(_loadingInterval); _loadingInterval = null; }
+}
+
+function initStars(containerId, max, onChange) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = Array.from({length:max},(_,i)=>`<button class="star-btn" onclick="setStarScore('${containerId}',${i+1},${max})">${i+1}</button>`).join('');
+  window[`_starCb_${containerId}`] = onChange;
+}
+
+function setStarScore(containerId, val, max) {
+  for (let i=1;i<=max;i++) {
+    const btn = document.querySelector(`#${containerId} .star-btn:nth-child(${i})`);
+    if (btn) btn.classList.toggle('active', i<=val);
+  }
+  const cb = window[`_starCb_${containerId}`];
+  if (cb) cb(val);
+}
+
+function setVerdict(prefix, v) {
+  ivVerdict = prefix==='iv' ? v : ivVerdict;
+  fnVerdict = prefix==='fn' ? v : fnVerdict;
+  ['p','h','f'].forEach(x => {
+    const btn = document.getElementById(`${prefix}-v${x}`);
+    if (btn) btn.className = 'vbtn';
+  });
+  const cls = {pass:'vp',hold:'vh',fail:'vf'};
+  const map = {pass:'p',hold:'h',fail:'f'};
+  const btn = document.getElementById(`${prefix}-v${map[v]}`);
+  if (btn) btn.classList.add(cls[v]);
+}
+
+
+// ══════════════════════════════════════════
+// LOCAL STORAGE FUNCTIONS (テストモード)
+// ══════════════════════════════════════════
+const LS_KEY = 'wolf_candidates_local_v1';
+const LS_IV_KEY = 'wolf_interviews_local_v1';
+const LS_FB_KEY = 'wolf_feedback_local_v1';
+
+function localGetCandidates() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+}
+function localSaveCandidates(arr) {
+  localStorage.setItem(LS_KEY, JSON.stringify(arr));
+}
+
+function localHandleAction(body) {
+  const action = body.action;
+  if (action === 'saveCandidate') {
+    const arr = localGetCandidates();
+    const id = 'c_' + Date.now();
+    arr.unshift({ id, ...body.data, createdAt: body.data.createdAt || new Date().toISOString() });
+    localSaveCandidates(arr);
+    return { id };
+  }
+  if (action === 'updateDecision') {
+    const arr = localGetCandidates();
+    const i = arr.findIndex(c => c.id === body.data.id);
+    if (i > -1) Object.assign(arr[i], body.data);
+    localSaveCandidates(arr);
+    return { updated: true };
+  }
+  if (action === 'saveInterview') {
+    const ivArr = JSON.parse(localStorage.getItem(LS_IV_KEY) || '[]');
+    const id = 'iv_' + Date.now();
+    ivArr.unshift({ id, ...body.data });
+    localStorage.setItem(LS_IV_KEY, JSON.stringify(ivArr));
+    // update candidate
+    const arr = localGetCandidates();
+    const i = arr.findIndex(c => c.id === body.data.candidateId);
+    if (i > -1) arr[i].interviewResult = { interviewLogId: id, aiScoreTotal: body.data.aiScoreTotal, aiSummary: body.data.aiSummary, interviewerScore: body.data.interviewerScore, interviewerComment: body.data.interviewerComment, verdict: body.data.verdict, savedAt: new Date().toISOString() };
+    localSaveCandidates(arr);
+    return { id };
+  }
+  if (action === 'saveFinalInterview') {
+    const ivArr = JSON.parse(localStorage.getItem(LS_IV_KEY) || '[]');
+    const id = 'fiv_' + Date.now();
+    ivArr.unshift({ id, type: 'final', ...body.data });
+    localStorage.setItem(LS_IV_KEY, JSON.stringify(ivArr));
+    const arr = localGetCandidates();
+    const i = arr.findIndex(c => c.id === body.data.candidateId);
+    if (i > -1) {
+      arr[i].finalInterviewResult = { interviewLogId: id, aiScoreTotal: body.data.aiScoreTotal, aiSummary: body.data.aiSummary, interviewerScore: body.data.interviewerScore, interviewerComment: body.data.interviewerComment, verdict: body.data.verdict, savedAt: new Date().toISOString() };
+      arr[i].hiringResult = body.data.verdict === 'pass' ? 'hired' : body.data.verdict === 'fail' ? 'rejected' : null;
+    }
+    localSaveCandidates(arr);
+    return { id };
+  }
+  if (action === 'saveFeedback') {
+    const fbArr = JSON.parse(localStorage.getItem(LS_FB_KEY) || '[]');
+    const id = 'fb_' + Date.now();
+    fbArr.unshift({ id, ...body.data, createdAt: new Date().toISOString() });
+    localStorage.setItem(LS_FB_KEY, JSON.stringify(fbArr));
+    return { id };
+  }
+  return {};
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+initSetup();
+initFeedbackStars();
+</script>
+</body>
+</html>
